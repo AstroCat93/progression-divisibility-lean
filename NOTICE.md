@@ -1,24 +1,69 @@
-# Provenance, attribution and private release review
+# Attribution, licensing and document history
 
-**No public license or publication permission has been granted for this project.**
-The tree is prepared for review. No repository was created on GitHub.
-No submission, public issue, correspondence or release is part of this build.
+**Nathan Durfee is the project curator.** This credit describes curation
+only. No human scientific authorship, affiliation or ownership of the
+mathematics is claimed.
 
-## Work in this tree
+AI systems developed the mathematical arguments, Lean formalization,
+software and writeups. They also carried out a separate internal review
+and produced the step-prime supplement and its verification program.
+The Lean kernel checks the formal statements. Human peer review and an
+independent external comparison of those statements with the intended
+mathematical claims remain outstanding. Novelty and priority are unverified.
 
-The mathematical arguments, formalization, commentary and code were developed
-with extensive AI assistance. AI systems also performed a separate internal
-review, developed the step-prime supplement and generated verification programs.
-This is neither an external referee decision nor evidence of priority.
-No human author, affiliation or copyright owner has been assigned by the
-packager. The paper files and the supplemental Python certificate retain
-their original content. Their SHA-256 digests are included in the root manifest.
+## License scope
 
-The original texts refer to their verification status at the time of drafting.
-The present proof record supersedes that status for the specified Lean
-statements. The manuscript's separate historical computation archive and
-review correspondence are outside this distribution. The full bibliography
-is in the manuscript.
+The following grants apply only to rights that can be licensed by the
+respective rights holders. They do not restrict the use of mathematical
+facts, public-domain material or material otherwise free to use.
+
+- **Original Lean code** — The [MIT License](LICENSES/MIT.txt) applies
+  to independently created original code in the `.lean` files in the
+  repository root, `Detectors/` and `examples/`. Retain the copyright
+  and permission notices as the license requires.
+- **Original writeups** — Eligible original writing in `README.md`,
+  this notice, `docs/*.md` and the manuscript, supplement and review
+  in `paper/` (LaTeX and PDF) is licensed under
+  [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+  where rights permit. The [license text](LICENSES/CC-BY-4.0.txt)
+  is included. Give appropriate attribution, keep applicable notices,
+  link the license and indicate changes. Do not imply endorsement.
+- **Other files** — These grants do not separately license Python or shell
+  scripts, the CI template, build configuration or generated verification
+  records. Material quoted or reproduced in another file retains its
+  applicable terms.
+- **Third-party material** — Existing licenses, notices and credits
+  continue to apply to upstream code, third-party text, fonts and other
+  third-party material. The project grants do not relicense them.
+
+When reusing the writing, the following credit can be adapted to identify
+the specific title, revision and any changes.
+
+> *[Divisibility of prime-detecting coefficients](https://github.com/AstroCat93/progression-divisibility-lean)*.
+> Project curator Nathan Durfee. Mathematics, formalization and writing
+> developed by AI systems. Eligible original writing licensed under
+> [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The license texts come from the [SPDX License List data](https://github.com/spdx/license-list-data/tree/67703f3a37fea2bb626dd88c4ac8adb7f8113209/text).
+The MIT notice refers to the respective rights holders without assigning
+ownership to the project curator.
+
+## Preserved review documents
+
+The [manuscript](paper/Divisibility-on-arithmetic-progressions.pdf) and
+[step-prime supplement](paper/Step-prime-supplement.pdf) are preserved
+pre-formalization review versions. The [three-page overview](paper/Divisibility-Lean4-review.pdf)
+records the subsequent Lean verification. All three PDFs and their LaTeX
+sources retain their original bytes. Historical references to private
+review, publication, permissions and verification describe their status
+when drafted. For current project terms use this notice. For the exact
+formal scope see the [statement map](docs/Results.md) and
+[verification record](docs/Verification.md).
+
+The manuscript contains the full bibliography. Separate historical
+computation archives and review correspondence are outside this tree.
+
+## Mathematical and software sources
 
 - Craig, van Ittersum and Ono, [Integer partitions detect the primes](https://doi.org/10.1073/pnas.2409417121),
   introduce the distinguished forms. See also [arXiv v2](https://arxiv.org/abs/2405.06451v2).
@@ -60,16 +105,10 @@ The locked source revisions are in [lake-manifest.json](lake-manifest.json).
 The license hashes for the local toolchain and dependency checkouts are in
 [verification/upstream.txt](verification/upstream.txt).
 
-## Decisions before any release
+## Fonts in the preserved PDFs
 
-1. Have a human number theorist check the statement map against the original
-   references. Revisit the literature and the treatment of the displayed family
-   separately from broader detector classes.
-2. Decide who will take responsibility for the mathematics, software and any
-   AI-use disclosures. Reconcile historical wording and private labels in
-   a separately versioned paper if release is approved.
-3. Confirm rights to the text, supplement, code and embedded fonts. Choose
-   explicit terms separately for software and documents if appropriate.
-   Upstream licenses do not assign a license to these new files.
-4. Review the archive and CI template, confirm compute limits and obtain
-   an explicit release decision before any public push or run on a paid service.
+The PDFs embed subsets of Latin Modern and Latin Modern Math (GUST Font
+License), Lato (Łukasz Dziedzic, SIL Open Font License) and MSBM10
+(American Mathematical Society, SIL Open Font License). Their original
+terms and reserved font names remain in effect. No standalone font
+files are distributed here.

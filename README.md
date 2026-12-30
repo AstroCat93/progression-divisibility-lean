@@ -1,6 +1,16 @@
 # Divisibility of prime-detecting coefficients
 
-**Private review copy · Lean 4.19.0 · mathlib v4.19.0**
+**Lean 4.19.0 · mathlib v4.19.0**
+
+**Project curator** — Nathan Durfee
+
+AI systems developed the mathematical arguments, Lean formalization, software
+and writeups and performed a separate internal review. Nathan Durfee is
+credited for project curation only. No human scientific authorship is claimed.
+
+**Review status** — Novelty and priority have not been established. Human peer
+review and independent external review of how the Lean statements correspond
+to the mathematical claims are still outstanding.
 
 [Three-page overview](paper/Divisibility-Lean4-review.pdf) · [Statement map](docs/Results.md) · [Proof index](docs/Theorems.md) · [Reproduction guide](docs/Verification.md)
 
@@ -8,14 +18,18 @@ Given a progression such as 7, 23, 39, 55, …, what is the largest integer
 that divides every coefficient in it? Does removing the first million terms
 change the answer? Can a few weights tell us the answer for every weight?
 
-This repository proves the seven numbered results in the
+Lean checks formal statements for the seven numbered results in the
 [manuscript](paper/Divisibility-on-arithmetic-progressions.pdf), the
 step-prime rule and the sharpness and counterexample results in the
-[supplement](paper/Step-prime-supplement.pdf). It includes a calculator
-whose outputs are proved equal to the infinite gcds. The historical texts
-predate this formalization and are preserved byte for byte.
-See the [statement map](docs/Results.md) and [verification notes](docs/Verification.md)
-for exact scope, alternative proofs, assumptions and reproduction steps.
+[supplement](paper/Step-prime-supplement.pdf). The repository includes a
+calculator whose outputs are proved equal to the infinite gcds.
+
+The manuscript and supplement are preserved pre-formalization review versions.
+The three-page overview records the later Lean verification. All three PDFs
+and their LaTeX sources are unchanged. Their review labels and statements
+about publication, licensing or proof status reflect the time of drafting.
+See the [current terms and attribution](NOTICE.md), [statement map](docs/Results.md)
+and [verification notes](docs/Verification.md) for scope and reproduction steps.
 
 ## A small example
 
@@ -118,13 +132,16 @@ weight. It places no constant bound on bit complexity or running time.
 - [Every named theorem and its dependencies](verification/axioms.txt)
 - [Kernel replay](verification/kernel.txt) and [101 selected signatures](verification/statements.txt)
 - [Independent finite checks](verification/finite.txt) and [step-prime certificate](verification/step-prime-check.txt)
-- [Private release checklist, attribution and licensing](NOTICE.md)
+- [Attribution, license scope and document history](NOTICE.md)
 - [Manual CI template](ci/lean.yml.example)
 
-AI systems developed the mathematics, the separate internal review, the
-formalization, the software and the accompanying prose. Human authorship,
-affiliations and a public license remain open. No external peer review or
-priority determination is claimed. The conclusions apply to the specified
-coefficient family. The proofs do not establish an inheritance principle
-for other prime detectors or the infinitude of either prime family in
-Theorem 7. This copy is for private review and has no publication authorization.
+## Reuse and scope
+
+The [MIT License](LICENSES/MIT.txt) covers independently created original
+Lean code. [CC BY 4.0](LICENSES/CC-BY-4.0.txt) covers eligible original
+writeups where rights permit. Third-party terms and attributions remain
+in force. See [NOTICE.md](NOTICE.md) for the exact scope and suggested credit.
+
+The conclusions apply to the specified coefficient family. The proofs do
+not establish an inheritance principle for other prime detectors or the
+infinitude of either prime family in Theorem 7.
