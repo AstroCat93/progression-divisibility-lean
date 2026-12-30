@@ -1,0 +1,36 @@
+Test of examples/ReadTheorems.lean using the pinned toolchain
+Source SHA-256  4b5c0e598789358e1c0ca7a40e6ee44bc9f4077659b86973c349d16d1ff6a099
+Command         lake env lean -DwarningAsError=true examples/ReadTheorems.lean
+Result          exit 0 with no output. Five examples checked.
+
+Sensitivity checks in an isolated copy
+Three literal changes were applied together to a temporary copy of that source.
+No proof code was changed. The altered copy is outside the proof library.
+
+1. Replace "Nat.gcd 896 3027456 = 128" with "Nat.gcd 896 3027456 = 129".
+2. Replace "↔ M ∣ 128" with "↔ M ∣ 129".
+3. Replace "13 ∣ coefficient 8 n" with "5 ∣ coefficient 8 n".
+
+Command         lake env lean -DwarningAsError=true reader-negative-control.lean
+Result          exit 1, three errors.
+Only the leading temporary directory has been removed from the diagnostics.
+These controls test the supplied proofs. Failure to elaborate alone does
+not prove that an arbitrary alternative statement is false.
+
+reader-negative-control.lean:22:2: error: tactic 'decide' proved that the proposition
+  List.map (coefficient 6) [7, 23, 39, 55, 71, 119] = [0, 0, 3584, 7680, 0, 55296] ∧
+    List.map (coefficient 8) [7, 23, 39, 55, 71, 119] = [0, 0, 124544, 174720, 0, 3027456] ∧
+      Nat.gcd 124544 174720 = 896 ∧ Nat.gcd 896 3027456 = 129
+is false
+reader-negative-control.lean:32:5: error: unsolved goals
+M X : ℕ
+hv : joint 16 (-9) X = joint 16 7 X
+⊢ M ∣ 128 ↔ M ∣ 129
+reader-negative-control.lean:79:34: error: application type mismatch
+  ⟨h.right.right, hd⟩
+argument
+  hd
+has type
+  ¬13 ∣ b 3 n : Prop
+but is expected to have type
+  ¬5 ∣ coefficient 8 n : Prop

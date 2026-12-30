@@ -1,0 +1,14 @@
+6 5040 4007 exit 0 result 483840
+all 5040 4007 exit 0 result 120960
+all 16 -9 exit 0 result 128
+10 208 88 exit 0 result 65
+all 94208 3072 exit 0 result 1
+all 94208 7168 exit 0 result 23
+7 16 7 exit 2 result (empty)
+4 16 7 exit 2 result (empty)
+six 16 7 exit 2 result (empty)
+6 0 7 exit 2 result (empty)
+all -16 7 exit 2 result (empty)
+all 16 abc exit 2 result (empty)
+all 16 exit 2 result (empty)
+CLI process tests passed 13

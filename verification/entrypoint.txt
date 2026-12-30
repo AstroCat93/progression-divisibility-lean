@@ -1,0 +1,204 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+✔ [3068/3177] Built Detectors.Base
+✔ [3069/3177] Built Detectors.Moments
+✔ [3070/3177] Built Detectors.Period
+✔ [3071/3177] Built Detectors.Differences
+✔ [3072/3177] Built Detectors.Reduction
+✔ [3073/3177] Built Detectors.Probes
+✔ [3074/3177] Built Detectors.Grid
+✔ [3075/3177] Built Detectors.Local
+✔ [3076/3177] Built Detectors.SquareLift
+✔ [3077/3177] Built Detectors.PrimeForm
+✔ [3078/3177] Built Detectors.Orders
+✔ [3079/3177] Built Detectors.Units
+✔ [3080/3177] Built Detectors.Large
+✔ [3081/3177] Built Detectors.Counter208
+✔ [3082/3177] Built Detectors.Critical
+✔ [3083/3177] Built Detectors.Three
+✔ [3084/3177] Built Detectors.Extract
+✔ [3085/3177] Built Detectors.Dyadic
+✔ [3086/3177] Built Detectors.Gamma
+✔ [3087/3177] Built Detectors.Minus
+✔ [3088/3177] Built Detectors.Geometric
+✔ [3089/3177] Built Detectors.Isolation
+✔ [3090/3177] Built Detectors.Transfer
+✔ [3091/3177] Built Detectors.CriticalStep
+✔ [3092/3177] Built Detectors.Stride
+✔ [3093/3177] Built Detectors.Scaled
+✔ [3094/3177] Built Detectors.TwoWeights
+✔ [3095/3177] Built Detectors.OddValues
+✔ [3096/3177] Built Detectors.Bounds
+✔ [3097/3177] Built Detectors.ZeroClass
+✔ [3098/3177] Built Detectors.LineLower
+✔ [3099/3177] Built Detectors.Chains
+✔ [3100/3177] Built Detectors.Attainment
+✔ [3101/3177] Built Detectors.SharpWeights
+✔ [3102/3177] Built Detectors.LineOdd
+✔ [3103/3177] Built Detectors.Refinement
+✔ [3104/3177] Built Detectors.Lifting
+✔ [3105/3177] Built Detectors.LineFormula
+✔ [3106/3177] Built Detectors.ThreeOrders
+✔ [3107/3177] Built Detectors.EmptyIntersection
+✔ [3108/3177] Built Detectors.Uniform
+✔ [3109/3177] Built Detectors.Orbits
+✔ [3110/3177] Built Detectors.PowerFactors
+✔ [3111/3177] Built Detectors.Frequencies
+✔ [3112/3177] Built Detectors.Powers
+✔ [3113/3177] Built Detectors.Lists
+✔ [3114/3177] Built Detectors.SmallSteps
+✔ [3115/3177] Built Detectors.Pairs
+✔ [3116/3177] Built Detectors.RootCosets
+✔ [3117/3177] Built Detectors.Diagonals
+✔ [3118/3177] Built Detectors.FiniteLocal
+✔ [3119/3177] Built Detectors.Minimum
+✔ [3120/3177] Built Detectors.Peeling
+✔ [3121/3177] Built Detectors.Assembly
+✔ [3122/3177] Built Detectors.Calculator
+✔ [3123/3177] Built Detectors.Failure
+✔ [3124/3177] Built Detectors.ProductCalculator
+✔ [3125/3177] Built Detectors.Depth
+✔ [3126/3177] Built Detectors.Coordinates
+✔ [3127/3177] Built Detectors.SelectPrimes
+✔ [3128/3177] Built Detectors.Samples
+✔ [3129/3177] Built Detectors.Requests
+✔ [3130/3177] Built Detectors.UnitOrders
+✔ [3131/3177] Built Detectors.AuxProduct
+✔ [3132/3177] Built Detectors.HalfPeriod
+✔ [3133/3177] Built Detectors.TinyRows
+✔ [3134/3177] Built Detectors.PanelBounds
+✔ [3135/3177] Built Detectors.SmallUnit
+✔ [3136/3177] Built Detectors.Switches
+✔ [3137/3177] Built Detectors.PanelClass
+✔ [3138/3177] Built Detectors.PureSmall
+✔ [3139/3177] Built Detectors.Unchanged
+✔ [3140/3177] Built Detectors.PureTwo
+✔ [3141/3177] Built Detectors.Regular
+✔ [3142/3177] Built Detectors.Prefix
+✔ [3143/3177] Built Detectors.BoundChecks
+✔ [3144/3177] Built Detectors.Examples
+✔ [3145/3177] Built Detectors.Resonance
+✔ [3146/3177] Built Detectors.UnitFormula
+✔ [3147/3177] Built Detectors.Bracket
+✔ [3148/3177] Built Detectors.Unequal
+✔ [3149/3177] Built Detectors.BigTie
+✔ [3150/3177] Built Detectors.LinearPower
+✔ [3151/3177] Built Detectors.TieReduction
+✔ [3152/3177] Built Detectors.TieTables
+✔ [3153/3177] Built Detectors.Lambda
+✔ [3154/3177] Built Detectors.Force
+✔ [3155/3177] Built Detectors.ClassDepth
+✔ [3156/3177] Built Detectors.Quotient
+✔ [3157/3177] Built Detectors.Flat
+✔ [3158/3177] Built Detectors.OmegaTwo
+✔ [3159/3177] Built Detectors.RowsTwo
+✔ [3160/3177] Built Detectors.JDiag
+✔ [3161/3177] Built Detectors.NonunitTwo
+✔ [3162/3177] Built Detectors.FixedTarget
+✔ [3163/3177] Built Detectors.Recurrence
+✔ [3164/3177] Built Detectors.JointDyadic
+✔ [3165/3177] Built Detectors.JointOdd
+✔ [3166/3177] Built Detectors.LowPowers
+✔ [3167/3177] Built Detectors.EvenBound
+✔ [3168/3177] Built Detectors.Mixed
+✔ [3169/3177] Built Detectors.Sufficient
+✔ [3170/3177] Built Detectors.Smallest
+✔ [3171/3177] Built Detectors.ExtraSamples
+✔ [3172/3177] Built Detectors.Numerical
+✔ [3173/3177] Built Detectors.Upper94208
+✔ [3174/3177] Built Detectors.Lower94208
+✔ [3175/3177] Built Detectors.DemoChecks
+✔ [3176/3177] Built Detectors
+Build completed successfully.
+Union of 1075 theorem dependencies = [propext, Classical.choice, Quot.sound]
+'Detector.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.g_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.two_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.counter208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.maximum_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.sharp_weight_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.realize_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.infinite_nesting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.line_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.powers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.pure_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.slots_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.g_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.joint_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.exactG_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.exactJoint_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.arbitrary_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.failure_requires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.four_weights_2048' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.unit_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.eleven_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.nonunit_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.nonunit_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.pure_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.first_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.twelve_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.deep_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.table94208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.fixed_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.joint_two_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.empty_nesting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.Reduced.support_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.paired_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.step208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.productG_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.productJoint_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.evaluate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.examples_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Inventory includes 889 named public theorems in 108 source modules.
+6 16 7 -> 512
+all 16 7 -> 128
+all 16 -9 -> 128
+6 5040 4007 -> 483840
+all 5040 4007 -> 120960
+10 56 28 -> 7
+10 8 28 -> 1
+all 1 0 -> 1
+6 208 56 -> 130
+8 208 56 -> 5
+10 208 56 -> 65
+all 208 56 -> 5
+6 208 88 -> 130
+8 208 88 -> 5
+10 208 88 -> 65
+all 208 88 -> 5
+6 288 114 -> 128
+8 288 114 -> 16
+10 288 114 -> 32
+all 96 4 -> 3
+all 96 68 -> 18
+all 512 2 -> 16
+6 81 9 -> 1
+10 81 9 -> 3
+6 81 36 -> 3
+10 81 36 -> 1
+6 512 2 -> 64
+8 512 2 -> 32
+10 512 2 -> 16
+8 16 7 -> 128
+40 2187 3 -> 243
+54 3125 5 -> 625
+6 2048 1024 -> 2047
+8 2048 1024 -> 2047
+10 2048 1024 -> 2047
+12 2048 1024 -> 2047
+14 2048 1024 -> 1
+all 2048 1024 -> 1
+6 94208 3072 -> 32752
+8 94208 3072 -> 2047
+10 94208 3072 -> 2047
+12 94208 3072 -> 2047
+14 94208 3072 -> 1
+all 94208 3072 -> 1
+6 94208 7168 -> 32752
+8 94208 7168 -> 2047
+10 94208 7168 -> 2047
+12 94208 7168 -> 2047
+14 94208 7168 -> 23
+all 94208 7168 -> 23

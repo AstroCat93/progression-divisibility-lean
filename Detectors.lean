@@ -1,0 +1,13 @@
+import Detectors.Powers
+import Detectors.SmallSteps
+import Detectors.Attainment
+import Detectors.Calculator
+import Detectors.Examples
+import Detectors.UnitFormula
+import Detectors.NonunitTwo
+import Detectors.Lower94208
+import Detectors.FixedTarget
+import Detectors.EmptyIntersection
+import Detectors.JointOdd
+import Detectors.Coordinates
+import Detectors.DemoChecks

@@ -1,0 +1,24 @@
+Toolchain       leanprover/lean4:v4.19.0
+Lean build      6caaee842e94
+Lake version    5.0.0-6caaee8
+Replay.lean     1bdd26868f1a51e568554a2008162b4bd2a72316  (Git blob, matches src/Lean/Replay.lean at v4.19.0)
+Release asset   https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+SHA256          6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe
+Lean LICENSE    8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e
+Lean LICENSES   7a26b58fa2b7867bf6b19ef7555b8ccfa4fd8ec737f0d64da3bd1d06e14f5e18
+
+Third-party git checkouts, revisions, top-level license and LICENSE SHA256
+mathlib  c44e0c8ee63ca166450922a373c7409c5d26b00b  Apache-2.0  b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1  https://github.com/leanprover-community/mathlib4
+plausible  77e08eddc486491d7b9e470926b3dbe50319451a  Apache-2.0  c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  https://github.com/leanprover-community/plausible
+LeanSearchClient  25078369972d295301f5a1e53c3e5850cf6d9d4c  Apache-2.0  c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  https://github.com/leanprover-community/LeanSearchClient
+importGraph  e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b  Apache-2.0  c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  https://github.com/leanprover-community/import-graph
+proofwidgets  c4919189477c3221e6a204008998b0d724f49904  Apache-2.0  c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  https://github.com/leanprover-community/ProofWidgets4
+aesop  5d50b08dedd7d69b3d9b3176e0d58a23af228884  Apache-2.0  c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  https://github.com/leanprover-community/aesop
+Qq  fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02  Apache-2.0  c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  https://github.com/leanprover-community/quote4
+batteries  f5d04a9c4973d401c8c92500711518f7c656f034  Apache-2.0  c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  https://github.com/leanprover-community/batteries
+Cli  02dbd02bc00ec4916e99b04b2245b30200e200d0  MIT  f7e95706807e931782b6efd9a9d2789508a52423ad67b56ee7e5e324362d4aac  https://github.com/leanprover/lean4-cli
+
+The git revisions were checked against lake-manifest.json. No tracked modifications
+were reported at the time of this inventory. Dependencies are external.
+The release asset digest records the downloaded bytes. It is a reproducibility
+identifier and does not constitute a separate signature verification.

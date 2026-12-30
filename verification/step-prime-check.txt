@@ -1,0 +1,26 @@
+A, B, p and orders at 6 to 14 81 9 3 [0, 1, 1, 1, 1]
+A, B, p and orders at 6 to 14 81 36 3 [1, 0, 0, 0, 0]
+A, B, p and orders at 6 to 14 512 2 2 [6, 5, 4, 5, 4]
+A, B, p and orders at 6 to 14 64 4 2 [0, 0, 1, 1, 1]
+A, B, p and orders at 6 to 14 96 4 2 [0, 0, 0, 0, 0]
+A, B, p and orders at 6 to 14 96 68 2 [1, 1, 1, 1, 1]
+A, B, p and orders at 6 to 14 288 114 2 [7, 4, 5, 4, 5]
+A, B, p and orders at 6 to 14 208 56 13 [1, 0, 1, 1, 0]
+A, B, p and orders at 6 to 14 208 88 13 [1, 0, 1, 1, 0]
+Explicit 13-adic witness 56 28080 1756386450 56 2599290
+Explicit 13-adic witness 88 99840 41506234185 920 3274109215020
+Five-input upper bounds at (2048,1024) [2047, 2047, 2047, 2047, 1]
+Dyadic cases including both signs and high lifts 649
+Tie at 3: g, m, u mod 9, numerator order 1 18 2 4
+Tie at 3: g, m, u mod 9, numerator order 1 36 4 6
+Tie at 3: g, m, u mod 9, numerator order 1 90 1 5
+Tie at 3: g, m, u mod 9, numerator order 1 144 7 5
+Tie at 3: g, m, u mod 9, numerator order 1 198 4 6
+Tie at 3: g, m, u mod 9, numerator order 2 162 2 6
+Tie at 3: g, m, u mod 9, numerator order 2 324 4 8
+Tie at 3: g, m, u mod 9, numerator order 2 810 1 7
+Complete unit checks at 3 23616
+All shifts at every step prime {'all': 42594, 'nonreduced': 19613, 'below': 42178, 'positive': 14092, 'refined': 659}
+Positive minima of 6 and 10 by step prime {2: 5713, 3: 4875, 5: 2626, 7: 876, 13: 2}
+Failures (A,B,p,E,first weight dropping below E) [(208, 56, 13, 1, 8), (208, 88, 13, 1, 8)]
+PASS

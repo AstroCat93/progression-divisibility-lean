@@ -1,0 +1,95 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+Build completed successfully.
+Union of 1075 theorem dependencies = [propext, Classical.choice, Quot.sound]
+'Detector.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.g_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.two_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.counter208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.maximum_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.sharp_weight_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.realize_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.infinite_nesting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.line_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.powers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.pure_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.slots_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.g_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.joint_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.exactG_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.exactJoint_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.arbitrary_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.failure_requires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.four_weights_2048' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.unit_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.eleven_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.nonunit_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.nonunit_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.pure_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.first_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.twelve_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.deep_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.table94208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.fixed_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.joint_two_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.empty_nesting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.Reduced.support_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.paired_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.step208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.productG_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.productJoint_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.evaluate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.examples_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Inventory includes 889 named public theorems in 108 source modules.
+6 16 7 -> 512
+all 16 7 -> 128
+all 16 -9 -> 128
+6 5040 4007 -> 483840
+all 5040 4007 -> 120960
+10 56 28 -> 7
+10 8 28 -> 1
+all 1 0 -> 1
+6 208 56 -> 130
+8 208 56 -> 5
+10 208 56 -> 65
+all 208 56 -> 5
+6 208 88 -> 130
+8 208 88 -> 5
+10 208 88 -> 65
+all 208 88 -> 5
+6 288 114 -> 128
+8 288 114 -> 16
+10 288 114 -> 32
+all 96 4 -> 3
+all 96 68 -> 18
+all 512 2 -> 16
+6 81 9 -> 1
+10 81 9 -> 3
+6 81 36 -> 3
+10 81 36 -> 1
+6 512 2 -> 64
+8 512 2 -> 32
+10 512 2 -> 16
+8 16 7 -> 128
+40 2187 3 -> 243
+54 3125 5 -> 625
+6 2048 1024 -> 2047
+8 2048 1024 -> 2047
+10 2048 1024 -> 2047
+12 2048 1024 -> 2047
+14 2048 1024 -> 1
+all 2048 1024 -> 1
+6 94208 3072 -> 32752
+8 94208 3072 -> 2047
+10 94208 3072 -> 2047
+12 94208 3072 -> 2047
+14 94208 3072 -> 1
+all 94208 3072 -> 1
+6 94208 7168 -> 32752
+8 94208 7168 -> 2047
+10 94208 7168 -> 2047
+12 94208 7168 -> 2047
+14 94208 7168 -> 23
+all 94208 7168 -> 23

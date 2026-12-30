@@ -1,0 +1,261 @@
+Detector.weight_six (n : ℕ) :
+  6 * ↑(Detector.coefficient 6 n) = (↑n ^ 2 - ↑n + 1) * ↑(Detector.sigma 1 n) - ↑(Detector.sigma 3 n)
+Detector.weight_ge_eight {k : ℕ} (hk : Even k) (h8 : 8 ≤ k) (n : ℕ) :
+  24 * ↑(Detector.coefficient k n) =
+    (↑n ^ 2 + 1) * ↑(Detector.sigma (k - 5) n) - ↑n ^ 2 * ↑(Detector.sigma (k - 7) n) - ↑(Detector.sigma (k - 3) n)
+Detector.den_mul_b {s : ℕ} (hs : Odd s) (n : ℕ) : Detector.den s * Detector.b s n = Detector.num s n
+Detector.b_zero_iff_prime {s n : ℕ} (hs : Odd s) (hn : 2 ≤ n) : Detector.b s n = 0 ↔ Nat.Prime n
+Detector.coefficient_one (k : ℕ) : Detector.coefficient k 1 = 0
+Detector.dvd_all_weights {A X m : ℕ} {B : ℤ} (hA : 0 < A) :
+  m ∣ Detector.joint A B X ↔ ∀ (k : ℕ), 6 ≤ k → Even k → ∀ (n : ℕ), Detector.Tail A B X n → m ∣ Detector.coefficient k n
+Detector.g_tail {A s : ℕ} (hA : 0 < A) (hs : Odd s) (B : ℤ) (X Y : ℕ) : Detector.g s A B X = Detector.g s A B Y
+Detector.joint_tail {A : ℕ} (hA : 0 < A) (B : ℤ) (X Y : ℕ) : Detector.joint A B X = Detector.joint A B Y
+Detector.exists_reduced {A : ℕ} (hA : 0 < A) (B : ℤ) : ∃ U a L C, Detector.Reduced A B U a L C
+Detector.Reduced.gcd_eq {A a U L C : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) : A.gcd B.natAbs = U * L
+Detector.Reduced.a_eq {A a U L C : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) : a = A / A.gcd B.natAbs
+Detector.Reduced.support_eq {A a U L C : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) :
+  U = ∏ p ∈ a.primeFactors, p ^ padicValNat p (A.gcd B.natAbs)
+Detector.Reduced.L_eq {A a U L C : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) : L = A.gcd B.natAbs / U
+Detector.Reduced.quotient {A a U L C : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) :
+  ↑U ∣ B ∧ ↑C ≡ B / ↑U [ZMOD ↑(a * L)]
+Detector.local_test {A U a L C p d R w s X : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) (hp : Nat.Prime p)
+  (hl : Detector.Part p L d R) :
+  Detector.Vanish s A B X (p ^ w) ↔
+    ∀ (j : ℕ), Detector.Admissible p a d j → Detector.Tests s (U * p ^ j) a (p ^ j) C (p ^ w)
+Detector.g_local {A U a L C p d R s X e : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) (hp : Nat.Prime p)
+  (hl : Detector.Part p L d R) (hs : Odd s) :
+  p ^ e ∣ Detector.g s A B X ↔
+    ∀ (j : ℕ), Detector.Admissible p a d j → Detector.Tests s (U * p ^ j) a (p ^ j) C (p ^ (Detector.cost p s + e))
+Detector.E_local {A U a L C p d R X e : ℕ} {B : ℤ} {k : ℕ} (H : Detector.Reduced A B U a L C) (hp : Nat.Prime p)
+  (hl : Detector.Part p L d R) (hk : Even k) (h6 : 6 ≤ k) :
+  e ≤ Detector.E p k A B X ↔
+    ∀ (j : ℕ),
+      Detector.Admissible p a d j → Detector.Tests (k - 5) (U * p ^ j) a (p ^ j) C (p ^ (Detector.cost p (k - 5) + e))
+Detector.joint_local {A U a L C p d R X e : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) (hp : Nat.Prime p)
+  (hl : Detector.Part p L d R) :
+  p ^ e ∣ Detector.joint A B X ↔
+    ∀ (s : ℕ),
+      Odd s →
+        ∀ (j : ℕ), Detector.Admissible p a d j → Detector.Tests s (U * p ^ j) a (p ^ j) C (p ^ (Detector.cost p s + e))
+Detector.finite_local {A a C U L p z f r d w s X r' : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) (hp : Nat.Prime p)
+  (hl : Detector.Part p a f r) (hd : Detector.Part p L d r') (hz : Detector.Generator p z) (hs : Odd s) :
+  Detector.Vanish s A B X (p ^ w) ↔ Detector.Pass (Detector.slots U a C p z f d) s (p ^ w)
+Detector.slots_length {C U a p z f d : ℕ} : (Detector.slots U a C p z f d).length ≤ 88
+Detector.g_slots {A a C U L p z f r d s X e r' : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) (hp : Nat.Prime p)
+  (hl : Detector.Part p a f r) (hd : Detector.Part p L d r') (hz : Detector.Generator p z) (hs : Odd s) :
+  p ^ e ∣ Detector.g s A B X ↔ Detector.Pass (Detector.slots U a C p z f d) s (p ^ (Detector.cost p s + e))
+Detector.joint_slots {A a C U L p z f r d X e r' : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) (hp : Nat.Prime p)
+  (hl : Detector.Part p a f r) (hd : Detector.Part p L d r') (hz : Detector.Generator p z) :
+  p ^ e ∣ Detector.joint A B X ↔ Detector.JointPass (Detector.slots U a C p z f d) p e
+Detector.raw_order {A a C U L p z s : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) (hp : Nat.Prime p)
+  (hz : Detector.Generator p z) (hs : Odd s) (X : ℕ) :
+  0 < Detector.raw (Detector.makeSlots U a L C p z) s ∧
+    padicValNat p (Detector.raw (Detector.makeSlots U a L C p z) s) =
+      Detector.cost p s + padicValNat p (Detector.g s A B X)
+Detector.g_external {s U L A X a C p e : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) (hp : Nat.Prime p) (h5 : 5 ≤ p)
+  (ha : ¬p ∣ a) (hs : Odd s) : p ^ e ∣ Detector.g s A B X ↔ p ^ e ∣ Detector.gamma s U L
+Detector.joint_external {p e U A a L C X : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) (hp : Nat.Prime p) (h5 : 5 ≤ p)
+  (ha : ¬p ∣ a) : p ^ e ∣ Detector.joint A B X ↔ p ^ e ∣ Detector.gammaStar U
+Detector.g_formula {A a C U L s : ℕ} {B : ℤ} {Z : ℕ → ℕ} (H : Detector.Reduced A B U a L C) (hZ : Detector.Supplies a Z)
+  (hs : Odd s) (X : ℕ) : Detector.g s A B X = Detector.assemble a (Detector.gamma s U L) (Detector.localExp U a L C Z s)
+Detector.joint_formula {A a C U L : ℕ} {B : ℤ} {Z : ℕ → ℕ} (H : Detector.Reduced A B U a L C)
+  (hZ : Detector.Supplies a Z) (X : ℕ) :
+  Detector.joint A B X = Detector.assemble a (Detector.gammaStar U) (Detector.localStar U a L C Z)
+Detector.exactG_spec {A k : ℕ} (ha : 0 < A) (hk : Even k) (h6 : 6 ≤ k) (B : ℤ) (X : ℕ) :
+  Detector.exactG k A B = Detector.G k A B X
+Detector.exactJoint_spec {A : ℕ} (ha : 0 < A) (B : ℤ) (X : ℕ) : Detector.exactJoint A B = Detector.joint A B X
+Detector.g_zero_class {s A : ℕ} {B : ℤ} (hA : 0 < A) (hb : ↑A ∣ B) (hs : Odd s) (X : ℕ) : Detector.g s A B X = 1
+Detector.joint_zero_class {A : ℕ} {B : ℤ} (hA : 0 < A) (hb : ↑A ∣ B) (X : ℕ) : Detector.joint A B X = 1
+Detector.uniform_bound {s U A a L C p : ℕ} {B : ℤ} (H : Detector.Reduced A B U a L C) (hp : Nat.Prime p) (hs : Odd s)
+  (X : ℕ) : padicValNat p (Detector.g s A B X) ≤ padicValNat p (Detector.sigma (s + 2) U) + Detector.cap p s
+Detector.uniform_pure {p s : ℕ} (hp : Nat.Prime p) (v : ℕ) (B : ℤ) (hs : Odd s) (X : ℕ) :
+  padicValNat p (Detector.g s (p ^ v) B X) ≤ Detector.cap p s
+Detector.uniform_reduced {A p : ℕ} {B : ℤ} {s : ℕ} (hp : Nat.Prime p) (ha : 0 < A) (hc : B.natAbs.Coprime A)
+  (hs : Odd s) (X : ℕ) : padicValNat p (Detector.g s A B X) ≤ Detector.cap p s
+Detector.pure_maxima {p : ℕ} (hp : Nat.Prime p) (v X : ℕ) (B : ℤ) :
+  padicValNat p (Detector.G 6 (p ^ v) B X) ≤ Detector.bestSix p ∧ Detector.Estar p (p ^ v) B X ≤ Detector.bestJoint p
+Detector.reduced_maxima {A p : ℕ} {B : ℤ} (hp : Nat.Prime p) (ha : 0 < A) (hb : B.natAbs.Coprime A) (X : ℕ) :
+  padicValNat p (Detector.G 6 A B X) ≤ Detector.bestSix p ∧ Detector.Estar p A B X ≤ Detector.bestJoint p
+Detector.pure_attains {p : ℕ} (hp : Nat.Prime p) :
+  ∃ v C,
+    0 < v ∧
+      C.Coprime p ∧
+        ∀ (X : ℕ),
+          padicValNat p (Detector.G 6 (p ^ v) (↑C) X) = Detector.bestSix p ∧
+            Detector.Estar p (p ^ v) (↑C) X = Detector.bestJoint p
+Detector.reduced_attains {p : ℕ} (hp : Nat.Prime p) (X : ℕ) :
+  Nat.Coprime 4007 5040 ∧
+    padicValNat p (Detector.G 6 5040 4007 X) = Detector.bestSix p ∧ Detector.Estar p 5040 4007 X = Detector.bestJoint p
+Detector.maximum_reduced {A : ℕ} {B : ℤ} (ha : 0 < A) (hb : B.natAbs.Coprime A) (X : ℕ) :
+  Detector.G 6 A B X ∣ 483840 ∧ Detector.joint A B X ∣ 120960
+Detector.sharp5040 (X : ℕ) : Detector.G 6 5040 4007 X = 483840 ∧ Detector.joint 5040 4007 X = 120960
+Detector.unit_formula {p s f C : ℕ} {B : ℤ} (hp : Nat.Prime p) (hf : 0 < f) (hc : C.Coprime p)
+  (hb : ↑C ≡ B [ZMOD ↑(p ^ f)]) (hs : Odd s) (X : ℕ) :
+  padicValNat p (Detector.g s (p ^ f) B X) = Detector.unitOrder p s f C
+Detector.nonunit_odd {p s v f C : ℕ} {B : ℤ} (hp : Nat.Prime p) (h2 : p ≠ 2) (hv : 0 < v) (hf : 0 < f)
+  (hc : C.Coprime p) (hb : ↑(p ^ v * C) ≡ B [ZMOD ↑(p ^ (v + f))]) (ho : Odd s) (X : ℕ) :
+  padicValNat p (Detector.g s (p ^ (v + f)) B X) = Detector.oddOrder p s v f C
+Detector.nonunit_two {s v f C : ℕ} {B : ℤ} (hv : 0 < v) (hf : 0 < f) (hc : C.Coprime 2)
+  (hb : ↑(2 ^ v * C) ≡ B [ZMOD ↑(2 ^ (v + f))]) (ho : Odd s) (X : ℕ) :
+  padicValNat 2 (Detector.g s (2 ^ (v + f)) B X) = Detector.dyadicOrder s v f C - Detector.cost 2 s
+Detector.pure_signed {B : ℤ} {p k α : ℕ} (hp : Nat.Prime p) (hk : Even k) (h6 : 6 ≤ k) (hb : ¬↑(p ^ α) ∣ B) (X : ℕ) :
+  ∃ v f C,
+    α = v + f ∧
+      0 < f ∧
+        C.Coprime p ∧
+          padicValNat p B.natAbs = v ∧
+            ↑C ≡ B / ↑p ^ v [ZMOD ↑p ^ f] ∧ Detector.E p k (p ^ α) B X = Detector.pureOrder p (k - 5) v f C
+Detector.pure_formula {v f C : ℕ} {B : ℤ} {p k : ℕ} (hp : Nat.Prime p) (hk : Even k) (h6 : 6 ≤ k) (hf : 0 < f)
+  (hc : C.Coprime p) (hb : ↑(p ^ v * C) ≡ B [ZMOD ↑(p ^ (v + f))]) (X : ℕ) :
+  Detector.E p k (p ^ (v + f)) B X = Detector.pureOrder p (k - 5) v f C
+Detector.joint_unit_table {p f C : ℕ} {B : ℤ} (hp : Nat.Prime p) (hf : 0 < f) (hc : C.Coprime p)
+  (hb : ↑C ≡ B [ZMOD ↑(p ^ f)]) (X : ℕ) :
+  Detector.Estar p (p ^ f) B X = Detector.unitOrder p (if p = 2 then 5 else 1) f C
+Detector.joint_two_table {v f C : ℕ} {B : ℤ} (hv : 0 < v) (hf : 0 < f) (hc : C.Coprime 2)
+  (hb : ↑(2 ^ v * C) ≡ B [ZMOD ↑(2 ^ (v + f))]) (X : ℕ) :
+  Detector.Estar 2 (2 ^ (v + f)) B X =
+    if 3 ≤ f ∧ C % 8 = 7 then 1 else if v = 1 ∧ 3 ≤ f ∧ C % 8 = 1 then min 4 (Detector.clip 2 f (↑C - 1) - 3) else 0
+Detector.joint_three_table {v f C : ℕ} {B : ℤ} (hv : 0 < v) (hf : 0 < f) (hc : C.Coprime 3)
+  (hb : ↑(3 ^ v * C) ≡ B [ZMOD ↑(3 ^ (v + f))]) (X : ℕ) :
+  Detector.Estar 3 (3 ^ (v + f)) B X = if v = 1 ∧ 2 ≤ f ∧ ↑C = 1 then 1 else 0
+Detector.joint_large_table {p v f C : ℕ} {B : ℤ} (hp : Nat.Prime p) (hl : 5 ≤ p) (hv : 0 < v) (hf : 0 < f)
+  (hc : C.Coprime p) (hb : ↑(p ^ v * C) ≡ B [ZMOD ↑(p ^ (v + f))]) (X : ℕ) :
+  Detector.Estar p (p ^ (v + f)) B X = if p = 5 ∧ C ≡ 1 [MOD p] then 1 else 0
+Detector.two_weights {p : ℕ} (hp : Nat.Prime p) (α : ℕ) (B : ℤ) (X : ℕ) :
+  Detector.Estar p (p ^ α) B X = min (Detector.E p 6 (p ^ α) B X) (Detector.E p 10 (p ^ α) B X)
+Detector.two_weights_family {p : ℕ} (hp : Nat.Prime p) (α : ℕ) (B : ℤ) (X i : ℕ) :
+  Detector.Estar p (p ^ α) B X = min (Detector.E p 6 (p ^ α) B X) (Detector.E p (10 + 4 * i) (p ^ α) B X)
+Detector.two_weights_reduced {p A a L C X v : ℕ} {B : ℤ} (h : Detector.Reduced A B (p ^ v) a L C) (hp : Nat.Prime p)
+  (i : ℕ) : Detector.Estar p A B X = min (Detector.E p 6 A B X) (Detector.E p (10 + 4 * i) A B X)
+Detector.six_eight_obstruction {p : ℕ} (hp : Nat.Prime p) (α : ℕ) (B : ℤ) (X : ℕ) :
+  Detector.Estar p (p ^ α) B X ≠ min (Detector.E p 6 (p ^ α) B X) (Detector.E p 8 (p ^ α) B X) ↔
+    p = 2 ∧ 9 ≤ α ∧ B ≡ 2 [ZMOD 512]
+Detector.sharp_weight_set (S : Set ℕ) (valid : ∀ k ∈ S, 6 ≤ k ∧ Even k) :
+  Detector.Recovers S ↔ 6 ∈ S ∧ ∃ i, 10 + 4 * i ∈ S
+Detector.critical_triple {f C : ℕ} {B : ℤ} (hf : 3 ≤ f) (hc : C.Coprime 2) (hc' : C % 8 = 1)
+  (hb : ↑(2 ^ 1 * C) ≡ B [ZMOD ↑(2 ^ (1 + f))]) (X : ℕ) :
+  let a := Detector.clip 2 f (↑C - 1);
+  Detector.E 2 6 (2 ^ (1 + f)) B X = min a 7 - 1 ∧
+    Detector.E 2 8 (2 ^ (1 + f)) B X = min a 8 - 3 ∧
+      Detector.E 2 10 (2 ^ (1 + f)) B X = min a 7 - 3 ∧ Detector.Estar 2 (2 ^ (1 + f)) B X = min 4 (a - 3)
+Detector.failure_requires {A p X : ℕ} {B : ℤ} (hp : Nat.Prime p) (hA : 0 < A)
+  (h : Detector.Estar p A B X ≠ min (Detector.E p 6 A B X) (Detector.E p 10 A B X)) :
+  ∃ q, Nat.Prime q ∧ q ≠ p ∧ 0 < padicValNat q B.natAbs ∧ padicValNat q B.natAbs < padicValNat q A
+Detector.two_coprime {A p : ℕ} {B : ℤ} (hp : Nat.Prime p) (hA : 0 < A) (hc : B.natAbs.Coprime A) (X : ℕ) :
+  Detector.Estar p A B X = min (Detector.E p 6 A B X) (Detector.E p 10 A B X)
+Detector.first_failure {A p : ℕ} (hp : Nat.Prime p) (ha : 0 < A) (hm : A ≤ 208) (hd : p ∣ A) (B : ℤ) (X : ℕ) :
+  Detector.Estar p A B X ≠ min (Detector.E p 6 A B X) (Detector.E p 10 A B X) ↔
+    A = 208 ∧ p = 13 ∧ (B ≡ 56 [ZMOD 208] ∨ B ≡ 88 [ZMOD 208])
+Detector.counter208 {B : ℤ} (hb : B = 56 ∨ B = 88) (X : ℕ) :
+  Detector.E 13 6 208 B X = 1 ∧
+    Detector.E 13 10 208 B X = 1 ∧ Detector.E 13 8 208 B X = 0 ∧ Detector.Estar 13 208 B X = 0
+Detector.realize_odd {q N : ℕ} (hN : Odd N) (hq : Nat.Prime q) (hc : q ≡ 1 [MOD 72 * N]) (X : ℕ) :
+  Detector.joint (q * q ^ (N - 1)) (↑(2 * q ^ (N - 1))) X = N
+Detector.every_odd {N : ℕ} (hN : Odd N) : ∃ A, 0 < A ∧ ∃ B, ∀ (X : ℕ), Detector.joint A B X = N
+Detector.finite_nesting {S : Set ℕ} {F : ℕ → Detector.Progression} (hf : S.Finite) (h : Detector.Nested F)
+  (ha : ∀ (i : ℕ), Detector.Uses S (F i)) (X : ℕ) :
+  (∀ (k : ℕ), 6 ≤ k → Even k → Detector.Stable fun i => Detector.G k (F i).step (F i).shift X) ∧
+    Detector.Stable fun i => Detector.joint (F i).step (F i).shift X
+Detector.infinite_nesting {S : Set ℕ} {P : Detector.Progression} (hS : S.Infinite) (hp : ∀ r ∈ S, Nat.Prime r)
+  (hu : Detector.Uses S P) (m : ℕ → ℕ) (hm : ∀ (i : ℕ), 0 < m i) :
+  ∃ F,
+    F 0 = P ∧
+      Detector.Nested F ∧
+        (∀ (i : ℕ), Detector.Uses S (F i)) ∧
+          (∀ (i : ℕ), (F i).step < (F (i + 1)).step) ∧
+            ∀ (i X : ℕ), m i ∣ Detector.joint (F (i + 1)).step (F (i + 1)).shift X
+Detector.infinite_shifts {S : Set ℕ} {P : Detector.Progression} (hS : S.Infinite) (hp : ∀ r ∈ S, Nat.Prime r)
+  (hu : Detector.Uses S P) (D : Finset ℤ) (hD : D.Nonempty) (m : ℕ → ℕ) (hm : ∀ (i : ℕ), 0 < m i) :
+  ∃ F,
+    F 0 = P ∧
+      Detector.Nested F ∧
+        (∀ (i : ℕ), Detector.Uses S (F i)) ∧
+          (∀ (i : ℕ), (F i).step < (F (i + 1)).step) ∧ ∀ (i : ℕ), ∀ d ∈ D, Detector.Enforces (F (i + 1)) d (m i)
+Detector.unbounded_joint_iff {S : Set ℕ} {P : Detector.Progression} (hp : ∀ r ∈ S, Nat.Prime r) (hu : Detector.Uses S P)
+  {p : ℕ} (hpr : Nat.Prime p) (X : ℕ) :
+  (Detector.UnboundedOrders S P p fun Q => Detector.joint Q.step Q.shift X) ↔ S.Infinite
+Detector.unbounded_weight_iff {S : Set ℕ} {P : Detector.Progression} (hp : ∀ r ∈ S, Nat.Prime r)
+  (hu : Detector.Uses S P) {p k : ℕ} (hpr : Nat.Prime p) (hk : 6 ≤ k) (he : Even k) (X : ℕ) :
+  (Detector.UnboundedOrders S P p fun Q => Detector.G k Q.step Q.shift X) ↔ S.Infinite
+Detector.empty_nesting {S : Set ℕ} {P : Detector.Progression} (hS : S.Infinite) (hp : ∀ r ∈ S, Nat.Prime r)
+  (hu : Detector.Uses S P) (m : ℕ → ℕ) (hm : ∀ (i : ℕ), 0 < m i) :
+  ∃ F,
+    F 0 = P ∧
+      Detector.Nested F ∧
+        (∀ (i : ℕ), Detector.Uses S (F i)) ∧
+          (∀ (i : ℕ), (F i).step < (F (i + 1)).step) ∧
+            (∀ (i X : ℕ), m i ∣ Detector.joint (F (i + 1)).step (F (i + 1)).shift X) ∧
+              ¬∃ n, ∀ (i : ℕ), Detector.Tail (F i).step (F i).shift 0 n
+Detector.composite_pairs (P : Detector.Progression) (M : ℕ) (hM : 0 < M) :
+  ∃ R, Detector.Refines R P ∧ P.step < R.step ∧ ∀ d ∈ {0, 2}, Detector.Enforces R d M
+Detector.long_blocks (P : Detector.Progression) (M t X : ℕ) (hM : 0 < M) :
+  ∃ n,
+    Detector.Tail P.step P.shift X n ∧
+      ∀ i < t, Detector.Composite (n + P.step * i) ∧ ∀ (s : ℕ), Odd s → M ∣ Detector.b s (n + P.step * i)
+Detector.indistinguishable {K : ℕ} {S : Finset ℕ} (H : Detector.Panel K S) : ∃ A D B, Detector.PrefixFamily K S A D B
+Detector.PrefixFamily.count {K A D : ℕ} {S : Finset ℕ} {B : Finset ℕ → ℕ} (F : Detector.PrefixFamily K S A D B)
+  (H : Detector.Panel K S) (X : ℕ) : (Finset.image (fun T => Detector.joint A (↑(B T)) X) S.powerset).card = 2 ^ S.card
+Detector.arbitrary_multiplicity {K : ℕ} (hK : 6 ≤ K) (t : ℕ) :
+  ∃ S A D B,
+    Detector.PrefixFamily K S A D B ∧
+      ∀ (X : ℕ), (Finset.image (fun T => Detector.joint A (↑(B T)) X) S.powerset).card = 2 ^ t
+Detector.arbitrarily_large_ratio {K : ℕ} (hK : 6 ≤ K) (M : ℕ) :
+  ∃ p A C D,
+    M < p ∧
+      Nat.Prime p ∧
+        0 < A ∧
+          A.gcd C = A.gcd D ∧
+            (∀ (k : ℕ), Even k → 6 ≤ k → k ≤ K → ∀ (X : ℕ), Detector.G k A (↑C) X = Detector.G k A (↑D) X) ∧
+              ∀ (X : ℕ), Detector.joint A (↑C) X = Detector.joint A (↑D) X * p
+Detector.fixed_target {A M : ℕ} (ha : 0 < A) (hm : 0 < M) (B : ℤ) (X : ℕ) :
+  M ∣ Detector.joint A B X ↔ ∀ k ∈ Detector.targetWeights M, M ∣ Detector.G k A B X
+Detector.line_formula {q : ℕ} (hq : Nat.Prime q) (ho : Odd q) (X : ℕ) :
+  Detector.joint (q ^ 2) (↑(2 * q)) X = (q + 1) / (q + 1).gcd 12 * 2 ^ if q ≡ 1 [MOD 8] then 1 else 0
+Detector.powers_iff : Detector.ArbitraryExactPowers ↔ Detector.specialPrimes.Infinite
+Detector.eleven_two (X : ℕ) : Detector.E 11 10 11 2 X = 1
+Detector.nonunit11 (X : ℕ) : Detector.E 11 114 14641 11 X = 2
+Detector.deep_exact (X : ℕ) : Detector.G 40 2187 3 X = 243 ∧ Detector.G 54 3125 5 X = 625
+Detector.exact81 (X : ℕ) : Detector.G 6 81 9 X = 1 ∧ Detector.G 6 81 36 X = 3
+Detector.first81 (X : ℕ) : Detector.E 3 6 81 9 X = 0 ∧ Detector.E 3 6 81 36 X = 1 ∧ Detector.Estar 3 81 9 X = 0
+Detector.high81 {s : ℕ} (hs : 3 ≤ s) (ho : Odd s) (X : ℕ) : 3 ∣ Detector.g s 81 9 X ∧ ¬3 ∣ Detector.g s 81 36 X
+Detector.at512 (X : ℕ) :
+  Detector.E 2 6 512 2 X = 6 ∧ Detector.E 2 8 512 2 X = 5 ∧ Detector.E 2 10 512 2 X = 4 ∧ Detector.Estar 2 512 2 X = 4
+Detector.twelve_first (X : ℕ) :
+  Detector.E 2 12 512 2 X = 5 ∧ (∀ i < 63, 64 ∣ Detector.b 7 (2 + 512 * i)) ∧ Detector.b 7 (2 * 127 ^ 2) % 64 = 32
+Detector.small96 (X : ℕ) : Detector.Estar 2 96 4 X = 0 ∧ Detector.Estar 2 96 68 X = 1
+Detector.orders288 (X : ℕ) : Detector.E 2 6 288 114 X = 7 ∧ Detector.E 2 8 288 114 X = 4 ∧ Detector.E 2 10 288 114 X = 5
+Detector.step16 (X : ℕ) : Detector.G 6 16 7 X = 512 ∧ Detector.G 8 16 7 X = 128 ∧ Detector.joint 16 7 X = 128
+Detector.step56 (X : ℕ) : Detector.G 10 56 28 X = 7 ∧ Detector.G 10 8 28 X = 1
+Detector.step81 (X : ℕ) : Detector.G 10 81 9 X = 3 ∧ Detector.G 10 81 36 X = 1
+Detector.step96 (X : ℕ) : Detector.joint 96 4 X = 3 ∧ Detector.joint 96 68 X = 18
+Detector.step208 {B : ℤ} (hb : B = 56 ∨ B = 88) (X : ℕ) :
+  Detector.G 6 208 B X = 130 ∧ Detector.G 8 208 B X = 5 ∧ Detector.G 10 208 B X = 65 ∧ Detector.joint 208 B X = 5
+Detector.step288 (X : ℕ) : Detector.G 6 288 114 X = 128 ∧ Detector.G 8 288 114 X = 16 ∧ Detector.G 10 288 114 X = 32
+Detector.step512 (X : ℕ) :
+  Detector.G 6 512 2 X = 64 ∧ Detector.G 8 512 2 X = 32 ∧ Detector.G 10 512 2 X = 16 ∧ Detector.joint 512 2 X = 16
+Detector.four_weights_2048 (X : ℕ) :
+  Detector.G 6 2048 1024 X = 2047 ∧
+    Detector.G 8 2048 1024 X = 2047 ∧
+      Detector.G 10 2048 1024 X = 2047 ∧
+        Detector.G 12 2048 1024 X = 2047 ∧ Detector.G 14 2048 1024 X = 1 ∧ Detector.joint 2048 1024 X = 1
+Detector.table94208 {r : ℕ} (hr : r = 3072 ∨ r = 7168) (X : ℕ) :
+  Detector.G 6 94208 (↑r) X = 32752 ∧
+    Detector.G 8 94208 (↑r) X = 2047 ∧
+      Detector.G 10 94208 (↑r) X = 2047 ∧
+        Detector.G 12 94208 (↑r) X = 2047 ∧
+          (Detector.G 14 94208 (↑r) X = if r = 3072 then 1 else 23) ∧
+            Detector.joint 94208 (↑r) X = if r = 3072 then 1 else 23
+Detector.paired_example :
+  ∃ B,
+    Detector.PrefixFamily 12 {23, 47}
+      (Detector.commonCore Detector.chosenPair {23, 47} *
+        Detector.panelA (Detector.commonCore Detector.chosenPair {23, 47}) {23, 47})
+      (Detector.commonCore Detector.chosenPair {23, 47}) B
+Detector.wrong_sign (j : ℕ) : 23 ∣ Detector.sigma j (277 ^ 22)
+Detector.productG_spec {k A : ℕ} (ha : 0 < A) (hk : Even k) (h6 : 6 ≤ k) (B : ℤ) (X : ℕ) :
+  Detector.productG k A B = Detector.G k A B X
+Detector.productJoint_spec {A : ℕ} (ha : 0 < A) (B : ℤ) (X : ℕ) : Detector.productJoint A B = Detector.joint A B X
+Detector.evaluate_iff {k : String} {a n : ℕ} {b : ℤ} (X : ℕ) :
+  Detector.evaluate k a b = some n ↔ Detector.Correct X k a b n
+Detector.examples_correct {k : String} {a n : ℕ} {b : ℤ} (h : (k, a, b, n) ∈ Detector.examples) (X : ℕ) :
+  Detector.Correct X k a b n ∧ Detector.evaluate k a b = some n

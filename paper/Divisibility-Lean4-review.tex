@@ -1,0 +1,138 @@
+% Private technical review. Human authorship is intentionally unset.
+% Compile twice with XeLaTeX. No shell escape.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=20pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,xcolor,array,booktabs,ragged2e,enumitem,fancyhdr}
+\setmainfont{Latin Modern Roman}
+\IfFontExistsTF{Lato}{\setsansfont{Lato}}{\setsansfont{Latin Modern Sans}}
+\setmonofont[Scale=.93]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{00655F}
+\definecolor{muted}{HTML}{40566C}
+\definecolor{hair}{HTML}{B4CFCC}
+\definecolor{wash}{HTML}{E8F4F1}
+\definecolor{soft}{HTML}{F2F5F8}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Divisibility on arithmetic progressions. Lean 4 verification review},pdfsubject={Seven theorems, a sharp two-weight criterion and exact counterexamples},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}NUMBER THEORY\quad/\quad FORMAL VERIFICATION}
+\fancyhead[R]{\small\sffamily\color{muted}PRIVATE REVIEW\qquad30 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Prime-detecting coefficients\enspace\textbullet\enspace Lean 4.19.0\enspace\textbullet\enspace mathlib v4.19.0}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage\enspace/\enspace 3}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.7pt plus .2pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist{leftmargin=1.3em,itemsep=1.7pt,parsep=0pt,topsep=1.5pt}
+\raggedbottom
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{ink}\fontsize{22}{25.5}\selectfont#1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{7pt}{\sffamily\bfseries\color{accent}\fontsize{13.4}{15.4}\selectfont#1\par}\vspace{-1.5pt}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\card}[2][wash]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup}
+\newcommand{\base}[1]{\vfill\par\vspace{2pt}{\color{hair}\hrule height .5pt}\vspace{3pt}{\small\sffamily\color{muted}#1\par}}
+\newcommand{\num}[1]{\sffamily\bfseries\color{accent}#1}
+\newcommand{\gstar}{G_*}
+\newcommand{\D}{\mathrm{Detector}}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{4pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\titleline{What survives every cutoff?}
+\card{\key{All seven theorem statements passed Lean's proof checker.}
+The proofs determine the greatest common divisor of an infinite sequence from finite calculations. They also show exactly where a useful two-weight shortcut breaks down.}
+
+\sect{A detector that gives a number}
+Each weight \(k=6,8,10,\ldots\) defines an integer score for a positive input \(n\). At weight 6, take every ordered factorization \(de=n\) and add
+\[
+ \frac{d(d^2-1)(e^2-1)}{6}.
+\]
+When \(n=4\), only \(2\times2\) contributes. Its score is \(2\times3\times3/6=3\). When \(n\) is prime, every pair contains a 1, so the score is zero. For inputs above 1 the converse holds at every weight. A composite has a factor pair with both entries greater than 1.
+
+\sect{Why the first five answers can mislead}
+Start at 7 and add 16 each time. In the first five columns below, only 39 and 55 have positive scores. The last column shows a later input in the same progression.
+\begin{center}
+\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\textsf{Input}&7&23&39&55&71&119\\
+\midrule
+Weight 6&0&0&3,584&7,680&0&55,296\\
+Weight 8&0&0&124,544&174,720&0&3,027,456\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At weight 8 the first five scores share a greatest common divisor of 896. Including 119 brings it down to 128. Could some later score drive it even lower?
+
+\key{Lean proves that 128 divides every weight-8 score in the progression.}
+Together with the finite calculation this pins down the exact answer. At weight 6 the answer is 512. Across all even weights from 6 onward it is 128. All three answers persist after skipping any number of initial inputs, even a million.
+
+\sect{What this says about twin primes}
+A prime gives an exact zero. A positive multiple also passes a divisibility test. The mathematics makes the gap explicit. For any chosen divisor, one can narrow any starting progression so that \(n\) and \(n+2\) are both composite and all their scores pass that test. The narrower progression may depend on the chosen divisor.
+
+These results neither produce an infinite supply of simultaneous zeros nor settle the twin prime conjecture. They explain precisely why arbitrarily strong congruences alone can coexist with composite inputs.
+
+\base{For the exact gcds and composite pairs see \code{step16} and \code{composite\_pairs}. The table uses direct arithmetic. Human authorship and affiliation are unset.}
+\newpage
+\titleline{Seven results and a sharp boundary}
+For step \(A>0\), signed shift \(B\) and cutoff \(X\), consider positive \(n\ge X\) with \(n\equiv B\bmod A\). Let \(G_k\) be the greatest common divisor of their weight-\(k\) scores, and \(\gstar\) the greatest common divisor over all allowed weights. The order \(v_p\) counts powers of the prime \(p\).
+
+\begingroup
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{\linewidth}{@{}L{6mm}L{.898\linewidth}@{}}
+\toprule
+\num{1}&\textbf{Exact gcd.} The two formulas reduce the infinite gcds to divisor sums and short local lists, including a square test at 2. The bound is 88 entries per tested prime and fixed weight. It does not bound running time.\\
+\num{2}&\textbf{Sharp bounds.} When the step and shift are coprime, \(G_6\mid483{,}840\) and \(\gstar\mid120{,}960\). Both upper bounds are attained at \(A=5040,\ B=4007\). The general order bound includes the fixed prime powers of the inputs.\\
+\num{3}&\textbf{Prime-power steps.} The local formulas cover all unit and nonunit classes, including exceptional behavior at 2, 3, 5 and 7. The six-value rule for even nonunits and the extra cancellation terms at 3 and 5 are checked.\\
+\num{4}&\textbf{Every odd answer occurs.} For odd \(N\ge1\), any prime \(q\equiv1\bmod72N\) gives \(\gstar(q^N,2q^{N-1})=N\).\\
+\num{5}&\textbf{Nested progressions.} With finitely many allowed step primes each fixed-weight gcd and the joint gcd stabilize. Infinitely many allowed primes permit any sequence of prescribed divisibilities, starting at any permitted step and allowing unrestricted exponents.\\
+\num{6}&\textbf{Short weight lists can hide many answers.} No fixed prefix determines the joint gcd uniformly, even given the step and the gcd of step and shift. At step \(94{,}208\) the shifts \(3{,}072\) and \(7{,}168\) agree through weight 12 but give joint gcds 1 and 23.\\
+\num{7}&\textbf{Exact powers of two.} The formula for \(\gstar(q^2,2q)\) is proved for every odd prime. Unbounded exponents of exact powers of two are equivalent to infinitely many primes in the union \(2^m-1,\ 3\cdot2^m-1\), \(m\ge2\). The infinitude question remains open here.\\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+\sect{What two weights can determine}
+For \(A=p^\alpha\), \(\alpha\ge1\), the theorem gives
+\[
+ v_p(\gstar)=\min\{v_p(G_6),\,v_p(G_{10})\}.
+\]
+This is a result at the step prime. A set of allowed weights works for every such step precisely when it includes 6 and some \(10+4i\), \(i\ge0\). The pair 6 and 8 fails exactly for \(p=2,\ \alpha\ge9,\ B\equiv2\bmod512\).
+
+\card{\key{The first failure at a prime dividing the step occurs at 208.}
+Through step 208 the only failures of the 6-and-10 rule have \(p=13\) and shift 56 or 88 modulo 208. For both shifts \(G_6=130,\ G_8=5,\ G_{10}=65,\ \gstar=5\). The factor 13 is lost at weight 8. These values hold on every tail.}
+
+\base{Full statement map in \code{docs/Results.md}. The proof of minimality uses an independent argument with recurrences and kernel-checked upper witnesses.}
+\newpage
+\titleline{What was verified}
+\card{\key{A clean build and a separate kernel replay passed.}
+The final project contains 108 proof modules and a root import. Lean checked all 889 explicitly named theorems. The replay started with upstream dependencies only and checked 2,163 logical declarations, including the named results and generated helpers. The two counts overlap.}
+
+\sect{Connection to the mathematical problem}
+The proofs begin with the ordered divisor sum, establish the two signed divisor formulas and prove exact division by 6 or 24 as appropriate. The target is a greatest common divisor over all positive inputs in the specified tail. A separate theorem identifies the simultaneous gcd with divisibility at every even weight from 6.
+
+An executable calculation uses the finite lists and evaluates divisor sums as products over prime powers. Lean proves these substitutions preserve the result. It also proves the answers for all 50 examples embedded in the actual command-line test. Thirteen shell invocations checked six successful results and seven invalid inputs, including signed shifts and invalid steps.
+
+\sect{Checks that address different failure modes}
+\begin{itemize}
+\item \textbf{Dependencies.} The union is exactly \code{propext}, \code{Classical.choice} and \code{Quot.sound}. No project postulate, proof hole or native decision shortcut supplies any conclusion. Finite reductions use the kernel.
+\item \textbf{Replay.} The 748 compiler-only symbols outside the logical replay set were omitted. No theorem needed them. One identical generated equation theorem appeared twice and was checked once. Lean and cached mathlib dependencies remain part of the trust boundary.
+\item \textbf{Numerical cross-check.} Two integer formulas agreed on 4,124 index and weight pairs. Seven of 50 example gcds were too large using five inputs. Two were still too large using 64. Additional documented witnesses resolved both. These finite checks can give upper bounds only.
+\item \textbf{Independent step-prime certificate.} A separate Python method checked 42,594 triples. All 42,178 below step 208 passed. The only failures were the two proved on page 2. The program is not needed by the mathematical proofs.
+\end{itemize}
+
+\sect{Reproduce locally}
+With the pinned toolchain, Git and Python available, run the following from the repository root. The first command provisions external packages.
+\card[soft]{\ttfamily\small sh scripts/cache.sh\\
+sh scripts/verify.sh\\
+lake env lean --run KernelReplay.lean\\
+sh scripts/gcd.sh all 16 -9\qquad\# returns 128}
+The longer per-theorem inventory is \code{python3 -I -B scripts/audit.py --all}.
+The private archive contains the original papers, editable sources, command logs, checksums, attribution and an inactive CI template.
+
+\base{AI systems developed the arguments, internal review, proofs and documentation. External peer review and priority remain open. Before release, check statement correspondence, settle attribution and select licensing terms. No public release is authorized by this report.}
+\end{document}

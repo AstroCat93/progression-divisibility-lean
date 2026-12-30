@@ -1,0 +1,6 @@
+Project modules including root 109. Stored declarations 2163.
+Omitted compiler-only symbols 748. Identical repeated theorems #[Detector.eta.eq_1].
+Named source theorems in the replay map 889.
+External modules 4328. Trust level 0.
+Dependencies of 2163 replayed declarations #[propext, Quot.sound, Classical.choice]
+Kernel replay passed.

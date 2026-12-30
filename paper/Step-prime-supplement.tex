@@ -1,0 +1,197 @@
+% Standalone private report. Compile twice using XeLaTeX.
+% No external data, scripts or network access required.
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=22mm,bottom=21mm,left=22.5mm,right=22.5mm,headheight=24pt,headsep=6.5mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,xcolor,enumitem,fancyhdr,booktabs,array}
+\setmainfont{Latin Modern Roman}
+\IfFontExistsTF{Lato}{\setsansfont{Lato}}{\setsansfont{Latin Modern Sans}}
+\setmonofont[Scale=.93]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{00625F}
+\definecolor{muted}{HTML}{40586D}
+\definecolor{hairline}{HTML}{B0C9C7}
+\definecolor{tint}{HTML}{EAF4F3}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+ pdftitle={Two weights at the step prime. Supplemental referee report},
+ pdfsubject={Sharpness for prime powers and the smallest exception for composite steps},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}NUMBER THEORY\hspace{1em}/\hspace{1em}SUPPLEMENTAL REFEREE REPORT}
+\fancyhead[R]{\small\sffamily\color{muted}PRIVATE\hspace{1.2em}30 DEC 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Divisibility of the displayed coefficients \(b_k\)\enspace\textbullet\enspace Positive indices}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage\enspace/\enspace 4}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hairline}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .55pt minus .4pt}
+\setlength{\emergencystretch}{1.2em}
+\setlist{leftmargin=1.25em,itemsep=1pt,topsep=1pt,parsep=0pt}
+\linespread{1.045}
+\raggedbottom
+\newcommand{\heading}[1]{{\sffamily\bfseries\color{ink}\fontsize{19.5}{23.4}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\subhead}[1]{\par\addvspace{7pt}{\sffamily\bfseries\color{accent}\fontsize{13}{15.5}\selectfont #1\par}\vspace{-2pt}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\feature}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\divider}{\par\vspace{2pt}{\color{hairline}\hrule height .5pt}\vspace{2pt}}
+\newcommand{\done}{\unskip\nobreak\hspace{.5em}{\color{accent}\rule{5pt}{5pt}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\vp}{v_p}
+\newcommand{\G}{G_*}
+\newcommand{\sig}{\sigma}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\mbar}{\mathcal{M}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Q}{\mathbb{Q}}
+\begin{document}
+\setlength{\abovedisplayskip}{4.5pt plus 1.2pt minus 1pt}
+\setlength{\belowdisplayskip}{4.5pt plus 1.2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\color{ink}
+\heading{Two weights at the step prime}
+\feature{\key{Verdict.} Proposition 2, equation (26) of the 20-page draft \emph{Divisibility of prime-detecting coefficients on arithmetic progressions}, is correct. Lemma 1 and the higher lifts at 3 also pass review. No correction is needed to those statements. With arbitrary steps, the proposed identity first fails at \(A=208\).}
+
+For the coefficients of \href{https://arxiv.org/pdf/2608.18892v1\#page=2}{Chrobak and Craig, v1, p.~2}, let \(G_k(A,B)\) be the gcd over positive \(n\equiv B\bmod A\) above any cutoff. Write \(\G\) for the gcd over all even \(k\ge6\). Put \(s=k-5\), \(c_1=6\), and \(c_s=24\) for \(s\ge3\). Throughout,
+\[
+ N_s(n)=c_s b_k(n)=\sum_{de=n}\Phi_s(d,e),\qquad
+ \Phi_s(d,e)=d^s(d^2-1)(e^2-1).
+\]
+Let \(E_k=\vp(G_k(A,B))\), \(E_*=\vp(\G(A,B))\), where \(p\mid A\).
+
+\subhead{What the rule determines}
+For every \(A=p^\alpha\), \(\alpha\ge1\), and \(B\in\Z\), one has \(E_*=\min(E_6,E_{10})\). This is the manuscript’s claim. The following refinements are separate conclusions of this review.
+\begin{itemize}
+\item A set of weights recovers the minimum for \emph{all} such \(p,\alpha,B\) exactly when it contains 6 and some \(k=10,14,18,\ldots\). Using 6 and 8 fails precisely at \(p=2,\ \alpha\ge9,\ B\equiv2\bmod512\).
+\item For general \(A\) a failure requires a prime \(q\ne p\) with \(0<v_q(B)<v_q(A)\). Thus all reduced progressions pass. Having such a prime does not itself force failure.
+\end{itemize}
+
+The restriction to the output prime matters. At \((A,B)=(2048,1024)\), the first four weight gcds are all \(2047\), yet \(G_{14}=\G=1\). Indeed \(2^{10}\) divides each input exactly and 2 has order 11 at both \(23,89\), so \(2047=23\cdot89\) divides \(\sigma_j(2^{10})\) for odd \(1\le j<11\). The inputs \(1024+2048i\), \(1\le i\le5\), give matching upper bounds.
+
+\subhead{Smallest failing step}
+Take \(p=13,\ A=208,\ B=56\) or \(88\). Then \(n=8t\) with \(t\) odd and \(t\equiv7\) or \(11\bmod13\), respectively. In both cases \(n^2-n+1\equiv0\) and \(t^6\equiv-1\bmod13\). The values \(\sigma_j(8)\) for \(j=1,3,5,7\) reduce to \(2,0,-1,8\). Thus, modulo 13,
+\[
+ \begin{aligned}
+ N_1(n)&=(n^2-n+1)\sigma_1(n)-\sigma_3(n)\equiv0,\\
+ N_5(n)&=(n^2+1)\sigma_5(n)-n^2\sigma_3(n)-\sigma_7(n)\\
+ &\equiv-8t\sigma_5(t)-8\sigma_7(t)\equiv-8(t+t^7)\sigma_5(t)\equiv0 .
+ \end{aligned}
+\]
+The last identity modulo 13 pairs complementary divisors and uses \(d^{-7}\equiv d^5\) for \(d\mid t\). Both denominators are units. Direct calculation gives \(E_6=E_{10}=1\), while \(E_8=E_*=0\).
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\(B\)&\(b_6(B)\bmod169\)&\(b_{10}(B)\bmod169\)&Input \(n\)&\(b_8(n)\bmod13\)\\
+\midrule
+56 & 26 & 39 &56&5\\
+88 &130 &143 &920&7\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subhead{Relation to prior work}
+\href{https://arxiv.org/pdf/2405.06451v2\#page=6}{Craig, van Ittersum and Ono, Eq.~(2.3) and Lemma 2.4} give the forms. \href{https://arxiv.org/pdf/2608.18892v1\#page=2}{Chrobak and Craig, Theorems 1.1--1.2} prove existence of common congruences. Their \href{https://arxiv.org/pdf/2608.18892v1\#page=7}{pp.~7--8} use complementary pairs. \href{https://arxiv.org/pdf/2112.05649v2\#page=2}{Craig and Merca, Theorem 1.1} treat a single multiplicative function. I found no matching sharp weight criterion in this narrow search. Priority remains unverified.
+
+\vfill\divider
+{\small\color{muted}Lemma 1 gives the same gcd on every tail. Minimality in the step \(A\) uses the exhaustive certificate on page 4. The short examples alone establish failure.\par}
+\newpage
+\heading{Local witnesses and the odd primes}
+\subhead{Lemma 1 \enspace Pair and square tests}
+Use \(D=(A,B)\), \(a=A/D\), \(U=\prod_{\ell\mid a}\ell^{v_\ell(D)}\) over primes, \(L=D/U\), \(C=B/U\). Thus \(n=Um\) with \(m\equiv C\bmod a,\ L\mid m\), since \(L\mid C\) and \((a,L)=1\). Let \(f=v_p(a),\ d=v_p(L)\). Take \(j=0\) for \(f>0\), and all \(j\ge d\) otherwise. Write \(h=Up^j,\ n=ht\). Then \((h,t)=1,\ (t,ap)=1,\ t\equiv\rho_j=Cp^{-j}\bmod a\), with \(\rho_0=C\), and \(L/p^d\mid t\).
+
+Put \(Q=p^w,\ M=\lcm(a,Q)\). For unit residues modulo \(M\), set
+\[
+ F_h(z)=\sum_{il=h}\Phi_s(iz,lz),\qquad
+ P_h(x,y)=\sum_{il=h}\big(\Phi_s(ix,ly)+\Phi_s(iy,lx)\big).
+\]
+The numerator vanishes modulo \(Q\) precisely when the pairs vanish for \(xy\equiv\rho_j\bmod a\), and the diagonals vanish for \(z^2\equiv\rho_j\bmod a\), for every allowed \(j\). Sufficiency is complementary pairing in \(t\). At odd \(p\), \(P_h(z,z)=2F_h(z)\) suffices. At 2 the diagonal requires a square modulo \emph{all} of \(a\).
+
+For necessity, expand \(\Phi_s\) into four terms with exponents \(u\in\{s,s+2\}, v\in\{0,2\}\). Each \(S_{uv}(n)=\sum_{il=n}i^ul^v\) is multiplicative. For primes \(r\nmid ap\), increasing the exponent of \(r\) by \(J=Q\varphi(M)\) preserves both the class modulo \(a\) and \(S_{uv}\bmod Q\). In \(r^{iv}\sum_{l=0}^{i}r^{l(u-v)}\) the new terms form \(Q\) equal blocks modulo \(Q\), including for negative \(u-v\). This restores \(L/p^d\mid t\), and a fresh prime to power \(J\) takes any witness past any cutoff.
+
+Dirichlet now supplies distinct primes in classes \(x,y,xy\bmod M\), avoiding \(h\). Subtract the numerator at \(h\) times the third prime from that at \(h\) times the first two. This isolates \(P_h\). A prime square and a prime in its squared class similarly isolate \(F_h\). Class coincidences are harmless because each class contains infinitely many primes. To check \(E_k\ge e>0\) use \(w=e+\vp(c_s)\).
+
+\subhead{No other fixed prime power}
+From here through page 3 suppose \(U\) is a power of \(p\), including 1. Equivalently, no other prime has fixed positive valuation in the progression. Then \(h=p^g\). For \(f>0\) the local product \(T=xy\) ranges over \(C\bmod p^f\) by CRT. With \(f=0\) it is free and \(g=j\ge d\ge1\), since then \(p\nmid a\) but \(p\mid A\). Both choices apply separately to every allowed \(j\). At \(g=0\) the pair is \((x^s+y^s)(x^2-1)(y^2-1)\). All odd-prime minima occur at \(s=1\), since \(x+y\mid x^s+y^s\). At 2 the quotient is odd and diagonal orders are independent of \(s\), so any \(s\ge3\) attains the minimum after normalization. Indeed the diagonal is then \(z^s(z^2-1)^2\), and dividing by 24 costs two more powers of 2 than dividing by 6.
+
+For \(g>0\), set \(X=x^2,\ y=T/x,\ r=2g\). Retaining the divisor 1 modulo \(p^s\) yields
+\[
+ W_s(x,T)=P_{p^g}(x,T/x)\equiv
+ x^s(1-X)(1-p^r y^2)+y^s(1-y^2)(1-p^r X)\pmod{p^s}.
+\]
+At \(T=1\), multiplying by \(x^{s+2}\) gives, modulo \(p^s\),
+\[
+ (1-X)\big[X^{s+1}-1-p^r X(X^{s-1}-1)\big].
+\]
+At \(T=-1\) replace both minus ones inside the square brackets by plus ones. This identity also supplies the bracket for the higher lifts on page 4. If \(f=0\), any local choice may be combined with \(\rho_j\) on the other components of \(a\). For \(p=2\), a compatible local square extends exactly when \(\rho_j\) is a square on each odd component.
+
+For \(p\ge5\), \(s=1,\ x=1\) excludes \(T\ne\pm1\bmod p\). At \(-1\) use a square \(X\ne1\) with \(X^2\ne-1\), possible because the square subgroup either contains \(-1\) or has odd order. At \(T=1\) the factor \((1-X)(X^2-1)\) vanishes everywhere only at 5. There all \(s\) give vanishing since \(X^{s+1}=1\), and a simple root at \(x=2\) for \(s=1\) gives order 1 by varying its lift. Thus weight 6 suffices for \(p\ge5\).
+
+\vfill\divider
+{\small\color{muted}\key{Quantifiers.} A witness can depend on \(p\), on the weight and on the precision. This is enough for a gcd. Restoring lower bounds restores every required prime exponent simultaneously at the chosen precision. No uniformity in Dirichlet’s theorem is required.\par}
+\newpage
+\heading{Why the two weights suffice}
+\subhead{The remaining odd prime}
+At \(p=3,\ g>0,\ s=1\), direct expansion with \(A_i=\sigma_i(3^g)\) gives
+\[
+ W_1=(x+y)\big[A_1-(3^g A_1+A_3)T+3^{2g}A_1T^2-A_3(x-y)^2\big].
+\]
+For \(T\equiv-1\bmod3\) the bracket is a unit and one can lift \(x\) to make \(v_3(x+y)=1\). Otherwise \(x+y\) is a unit and the bracket reduces modulo 9 to \(4-4T\) for \(g=1\), \(4-T\) for \(g\ge2\). If it vanishes, changing a square root \(x\) of \(T\) by 3 changes the bracket by order 2. Thus \(E_6=1\) only for \(f\ge2\) and the corresponding \(C\equiv1,4\bmod9\), and zero otherwise.
+
+For \(s\ge3\), at \(T=1\) the expression on page 2 contains the factors \(1-X,X^{s+1}-1\) modulo 9, so vanishes there. At \(T\equiv4\bmod9\), \(x=1\) gives order 1. Hence the joint order is 1 exactly for \(g=1,f\ge2,C\equiv1\bmod9\). At \(A=81,\ B=9\) weight 6 alone has order zero, while at \(B=36\) every higher weight does.
+
+\subhead{The prime 2 with \(g>0\)}
+If \(T\equiv3,5\bmod8\) is allowed, \(x=1\) gives order \(v_2(T^2-1)=3\) for \(s\ge3\), since paired even-divisor terms vanish modulo 16. This covers \(f<3\). For \(T\equiv\pm1\bmod8\), every pair has order at least 4 for \(s\ge3\), and at least 2 for \(s=1\). Indeed \(x^2\equiv y^2\bmod16\) handles divisor 1. The paired even-divisor terms agree in parity after division by 8 or 2, respectively.
+
+For \(T\equiv7\bmod8\) there is no diagonal. At \(T\equiv7\bmod16\) take \(x=1\), and at \(T\equiv-1\bmod16\) take \(x=3\). One may replace the latter \(T\) by \(-1\) modulo 32 since the product derivative is even by the formula on page 2. The bracket after removing \((1-X)x^{-s-2}\) is \(X^{s+1}+1-2^{2g}X(X^{s-1}+1)\equiv2\bmod4\). Both choices give order 4 for \(s\ge5\), hence \(E_*=1\). The same evaluations modulo 32 work for \(s=3\) since the two divisor-2 terms cancel there by \(x^3+y^3\equiv0\bmod4\).
+
+Suppose \(C\equiv1\bmod8,\ f\ge3\). A diagonal exists for a pure step. For \(g\ge2\), \(F_{2^g}(1)=N_s(2^g)\) has order \(s\) from divisor 2 alone. Thus at \(s=1\) all diagonals give order 1, since \(F_h(z)/z^s\) is an integral polynomial in \(z^2\equiv1\bmod8\). If another step factor forbids diagonals, \(x=1\) gives pair order 2 at \(s=1\) by reduction at \(T=1\bmod8\), giving \(E_*=1\).
+
+\key{The critical case \(g=1\).} Set \(b=\min(f,v_2(C-1))\). Direct expansion gives
+\[
+ \begin{aligned}
+ F_2(z)&=(1+2^s)z^s(z^2-1)(4z^2-1),\\
+ x^{s+2}W_s(x,1)&=(X-1)\big[(4+2^s)X(X^{s-1}-1)-(1+2^{s+2})(X^{s+1}-1)\big].
+ \end{aligned}
+\]
+For \(X\equiv1\bmod8\), \(v_2(X^j-1)=v_2(X-1)+v_2(j)\) for \(j>0\). The second identity therefore gives order at least \(2v_2(X-1)+1\), with equality for \(s\equiv1\bmod4\). For \(s\equiv3\bmod4\) it is at least one higher. Changing \(T\) from 1 preserves the pair modulo \(2^{b+1}\) by the even derivative. Taking \(x=3\) for \(b\ge7\), or \(x=1\) and \(v_2(T-1)=b\) otherwise, gives pair minimum \(\min(7,b+1)\) for \(s\equiv1\bmod4\). Indeed \(W_s(1,T)=3(T^2-1)(T^s+2^s)\). The diagonal minimum, when available, is \(b\). Thus any \(s=5,9,\ldots\) attains the joint minimum after division by 24.
+
+\subhead{A practical test for a composite step}
+This proves the extension when \(U\) is a power of \(p\). At 2 the global square test still matters. For example, \(A=96\) and \(B=4,68\) have identical local data at 2 with \(g=2,\ f=3\). But \(B/4\) is a square modulo 3 only at \(B=4\). The joint orders at 2 are 0 and 1, respectively.
+
+With another fixed prime the identity can fail. At \((288,114)\) the orders at 2 for weights \(6,8,10\) are \(7,4,5\), respectively.
+\newpage
+\heading{Sharpness and the finite certificate}
+\key{Exact obstruction.} For a pure step in the critical case on page 3, a diagonal exists, so
+\[
+ (E_6,E_8,E_{10})=(\min(b,7)-1,\ \min(b,8)-3,\ \min(b,7)-3).
+\]
+For \(s=3\) the formula on page 3 has order exactly \(2v_2(X-1)+2\) when \(X\ne1\), proving the middle entry. Thus 6 and 8 fail precisely for \(b\ge8\) here. At \((512,2)\), \(E_6=6\), every \(s\equiv3\bmod4\) gives at least 5, and \(s=5\) gives 4. Together with \((81,9)\) this proves the weight-set criterion. For \(G_{12}(512,2)\) the first input attaining order 5 is \(2\cdot127^2\).
+
+\subhead{Higher lifts at 3 \enspace Section 4.2}
+For \(g>0,s\ge3,C\equiv1\bmod3\) use \(m=s+1,\ t=v_3(m),\ u=m/3^t,\ r=2g,\ X=1+3z\). At \(T=1\) the pair modulo \(3^s\) is a unit times \((X-1)^2J(z)\), where
+\[
+ J(z)=\frac{X^m-1-3^r X(X^{m-2}-1)}{X-1}.
+\]
+The constant is \(m-3^r(m-2)\). All nonconstant coefficients contain \(3^{1+\min(t,r)}\), by \(v_3\binom{m}{i+1}\ge t-v_3(i+1)\). The only tie with cancellation is \(t=r,\ u\equiv1\bmod3\). In that case
+\[
+ J/3^r\equiv u+2+3uz^2\bmod9 .
+\]
+Indeed the linear coefficient is \(3(m-1)(u-m+2)/2\), and \(i-v_3(i+1)\ge2\) for \(i\ge3\). Unit \(z\) gives the second gain exactly for \(u\equiv4\bmod9\). Then \(J/3^{r+1}\) has derivative \(2uz\bmod3\), so varying \(z\) by 3 attains order 1 for this quotient. Nonunit \(z\) already gains two powers from \((X-1)^2\). All \(X\) lift as squares. Thus the numerator minimum at product 1 is
+\[
+ \lambda=2+\min(t,r)+\mathbf{1}_{t=r,\ u\equiv1\bmod3}
+       +\mathbf{1}_{t=r,\ u\equiv4\bmod9}.
+\]
+This is below \(s\), directly for \(s=3,5\) and by \(4+\log_3(s+1)<s\) thereafter. Varying \(T\) caps \(\lambda\) at \(\min(f,v_3(C-1))\) since \(x=1\) gives order \(v_3(T-1)\) below \(s\), and otherwise the minimum at product 1 persists to the required precision. Subtract 1 for normalization.
+
+\subhead{How minimality is certified}
+Use the sample gcd of weights 6 and 10 up to \(n=4160\) only as an upper bound. Lower its order to the exact \(e=\min(E_6,E_{10})\) by Lemma 1. For \(e>0\), set \(w=e+\vp(24)\), \(\rho=\max(0,\lceil(w-3)/2\rceil)\). Let \(D\) shift \(i\) in \(N_{3+2i}(n)\). Modulo \(p^w\) this sequence is killed by \(D^\rho(D^\ell-1)^\nu\), with
+\[
+ (\ell,\nu)=(1,\lceil w/3\rceil-1)\ (p=2),\quad (1,w-1)\ (p=3),\quad ((p-1)/2,w)\ (p\ge5).
+\]
+Indeed \(p\mid d\) is handled by the shift. For unit \(d\), each difference contributes \(d^{2\ell}-1\), divisible by \(p\) and by 8 at 2. At 2 and 3, \(d^2-1\) supplies one such factor. This monic recurrence reduces all higher weights to \(\rho+\ell\nu\) successive ones from 8. The bound depends on \(p,e\).
+
+For each \(j\), \(x^{s+2}P_h(x,T/x)\) has degrees at most \(2s+4,s+2\) in \(x,T\). On each allowed arithmetic progression, degree plus one consecutive nodes suffice by integral finite differences. Use \(x=u+pi\) in each unit class, and \(T=C+p^f i\) when \(f>0\), each unit class otherwise. The diagonal after stripping \(z^s\) is quadratic in \(z^2\). At 2 after testing the odd part of \(a\) for a square, use the intersection of \(1+8\Z_2\) with the product class. Three consecutive nodes suffice if nonempty. For free \(j\ge w\), the four \(S_{uv}(Up^j)\) stabilize modulo \(p^w\) and the square test depends only on parity. Indeed their nonconstant powers of \(p^j\) vanish and changing \(j\) by two changes the prescribed class by a square.
+
+\key{Decision rule.} Equality holds automatically at \(e=0\). Otherwise it holds exactly when every one of these \(\rho+\ell\nu\) weights passes at precision \(p^e\). The list varies with the triple.
+\vfill\divider
+{\small\color{muted}Run \texttt{python3 -I -B step\_prime\_check.py}. Of 42,594 triples with \(2\le A\le208,\ 0\le B<A,\ p\mid A\), all 42,178 below step 208 pass. Only the two rows on page 1 fail. The program also tested 649 dyadic cases and 23,616 unit probes at 3. No Lean or external peer review.\par}
+\end{document}
